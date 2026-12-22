@@ -1,0 +1,35 @@
+{
+  "name": "@pan/bundle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone Cordis bundle for the PAN2 world-model harness server (minimal 12-row server tree with zero UI, canvas, skill, or coding-agent plugins).",
+  "exports": {
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis-plugin-timer": "workspace:~",
+    "@deepseek-ai/dsh-host-webserver": "workspace:*",
+    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
+    "@dv/fastvideo-generation-client": "workspace:*",
+    "@dv/ffmpeg": "workspace:*",
+    "@pan/consistency-check": "workspace:*",
+    "@pan/keyframe-repair": "workspace:*",
+    "@pan/kimi-transport": "workspace:*",
+    "@pan/prompt-writer": "workspace:*",
+    "@pan/render": "workspace:*",
+    "@pan/server": "workspace:*",
+    "@pan/world-state": "workspace:*"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/cordis-plugin-include": "workspace:~",
+    "@deepseek-ai/cordis-plugin-loader": "workspace:~"
+  }
+}

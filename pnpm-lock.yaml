@@ -2423,6 +2423,55 @@ importers:
         specifier: workspace:*
         version: link:../../session-query/session-query
 
+  packages/bundle/pan:
+    dependencies:
+      '@deepseek-ai/cordis-plugin-timer':
+        specifier: workspace:~
+        version: link:../../../vendor/timer
+      '@deepseek-ai/dsh-host-webserver':
+        specifier: workspace:*
+        version: link:../../host/webserver
+      '@deepseek-ai/dsh-subprocess-local':
+        specifier: workspace:*
+        version: link:../../subprocess/subprocess-local
+      '@dv/fastvideo-generation-client':
+        specifier: workspace:*
+        version: link:../../dv/fastvideo-generation-client
+      '@dv/ffmpeg':
+        specifier: workspace:*
+        version: link:../../dv/ffmpeg
+      '@pan/consistency-check':
+        specifier: workspace:*
+        version: link:../../pan/consistency-check
+      '@pan/keyframe-repair':
+        specifier: workspace:*
+        version: link:../../pan/keyframe-repair
+      '@pan/kimi-transport':
+        specifier: workspace:*
+        version: link:../../pan/kimi-transport
+      '@pan/prompt-writer':
+        specifier: workspace:*
+        version: link:../../pan/prompt-writer
+      '@pan/render':
+        specifier: workspace:*
+        version: link:../../pan/render
+      '@pan/server':
+        specifier: workspace:*
+        version: link:../../pan/server
+      '@pan/world-state':
+        specifier: workspace:*
+        version: link:../../pan/world-state
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@deepseek-ai/cordis-plugin-include':
+        specifier: workspace:~
+        version: link:../../../vendor/include
+      '@deepseek-ai/cordis-plugin-loader':
+        specifier: workspace:~
+        version: link:../../../vendor/loader
+
   packages/bundle/sdk-app:
     dependencies:
       '@deepseek-ai/dsh-cmdline':
@@ -12343,6 +12392,145 @@ importers:
       '@deepseek-ai/dsh-typert-protocol':
         specifier: workspace:*
         version: link:../../typert/protocol
+
+  packages/pan/consistency-check:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+      '@pan/kimi-transport':
+        specifier: workspace:*
+        version: link:../kimi-transport
+      '@pan/render':
+        specifier: workspace:*
+        version: link:../render
+      '@pan/world-state':
+        specifier: workspace:*
+        version: link:../world-state
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.0
+
+  packages/pan/keyframe-repair:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+      '@pan/render':
+        specifier: workspace:*
+        version: link:../render
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.0
+
+  packages/pan/kimi-transport:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+      '@dv/ffmpeg':
+        specifier: workspace:*
+        version: link:../../dv/ffmpeg
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.0
+
+  packages/pan/prompt-writer:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+      '@pan/kimi-transport':
+        specifier: workspace:*
+        version: link:../kimi-transport
+      '@pan/world-state':
+        specifier: workspace:*
+        version: link:../world-state
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.0
+
+  packages/pan/render:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+      '@dv/fastvideo-generation-client':
+        specifier: workspace:*
+        version: link:../../dv/fastvideo-generation-client
+      '@dv/ffmpeg':
+        specifier: workspace:*
+        version: link:../../dv/ffmpeg
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.0
+
+  packages/pan/server:
+    dependencies:
+      '@deepseek-ai/dsh-host-webserver':
+        specifier: workspace:*
+        version: link:../../host/webserver
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+      '@pan/consistency-check':
+        specifier: workspace:*
+        version: link:../consistency-check
+      '@pan/keyframe-repair':
+        specifier: workspace:*
+        version: link:../keyframe-repair
+      '@pan/kimi-transport':
+        specifier: workspace:*
+        version: link:../kimi-transport
+      '@pan/prompt-writer':
+        specifier: workspace:*
+        version: link:../prompt-writer
+      '@pan/render':
+        specifier: workspace:*
+        version: link:../render
+      '@pan/world-state':
+        specifier: workspace:*
+        version: link:../world-state
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.0
+
+  packages/pan/world-state:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@types/node':
+        specifier: ^22.20.0
+        version: 22.20.0
 
   packages/plan/plan-mode:
     dependencies:

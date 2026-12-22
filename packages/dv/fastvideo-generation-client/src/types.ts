@@ -78,8 +78,23 @@ export interface SegmentRequest {
   references: SegmentReference[]
   /** The generation seed; omitted, the backend uses its default seed. */
   seed?: number
+  /** Optional negative prompt override; omitted, the client applies its configured negative template when present. */
+  negativePrompt?: string
+  /** Optional denoising step count override; omitted, the client uses its configured value if set. */
+  numInferenceSteps?: number
+  /** Optional guidance scale override; omitted, the client uses its configured value if set. */
+  guidanceScale?: number
   /** Aborting cancels the HTTP request and rejects with `signal.reason`. */
   signal?: AbortSignal
+}
+
+/** Read-only generation defaults owned by `DvFastvideoGeneration`. */
+export interface GenerationDefaults {
+  readonly fps: number
+  readonly baseSeed: number
+  readonly numInferenceSteps?: number
+  readonly guidanceScale?: number
+  readonly negativePromptTemplate: string | null
 }
 
 /** The whole generated segment. */

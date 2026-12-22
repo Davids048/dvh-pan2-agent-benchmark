@@ -1,0 +1,39 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib/types"
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../../../vendor/cordis"
+    },
+    {
+      "path": "../../../vendor/schemastery"
+    },
+    {
+      "path": "../../host/webserver"
+    },
+    {
+      "path": "../world-state"
+    },
+    {
+      "path": "../kimi-transport"
+    },
+    {
+      "path": "../render"
+    },
+    {
+      "path": "../prompt-writer"
+    },
+    {
+      "path": "../keyframe-repair"
+    },
+    {
+      "path": "../consistency-check"
+    }
+  ]
+}

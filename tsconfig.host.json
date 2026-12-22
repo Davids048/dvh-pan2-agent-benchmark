@@ -489,6 +489,13 @@
     { "path": "./packages/dv/workflow-story" },
     { "path": "./packages/dv/minimax-skills/tsconfig.host.json" },
     { "path": "./packages/dv/user-skills" },
+    { "path": "./packages/pan/world-state" },
+    { "path": "./packages/pan/kimi-transport" },
+    { "path": "./packages/pan/render" },
+    { "path": "./packages/pan/keyframe-repair" },
+    { "path": "./packages/pan/prompt-writer" },
+    { "path": "./packages/pan/consistency-check" },
+    { "path": "./packages/pan/server" },
     { "path": "./apps/cli" },
     { "path": "./apps/desktop-host" },
     { "path": "./apps/desktop/tsconfig.host.json" }
