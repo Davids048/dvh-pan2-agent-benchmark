@@ -1,0 +1,23 @@
+{
+  "name": "@pan/kimi-transport",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Decoupled Kimi LLM transport, Comet gateway endpoint, tunable multi-image contact-sheet packing, and JSONL tracing for the PAN2 world-model harness.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@dv/ffmpeg": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/schemastery": "workspace:~",
+    "@types/node": "^22.20.0"
+  }
+}

@@ -1,0 +1,114 @@
+# Standalone PAN2 world-model harness bundle (M2 default composition).
+# Unlike @dv/bundle, this bundle does not layer over dsh-base, dsh-web-app,
+# or @dv/bundle: this insert is the complete 12-row Cordis service tree.
+# Zero canvas, UI, skill, coding-agent, or extra provider plugins are mounted.
+# User profile patches (e.g. switching to full 50-step pan2, strict gateMode,
+# native imagePacking, local SGLang Kimi, or enabling pan-keyframe-repair)
+# still apply above it.
+
+- insert:
+    - id: timer
+      name: '@deepseek-ai/cordis-plugin-timer'
+
+    - id: subprocess
+      name: '@deepseek-ai/dsh-subprocess-local'
+
+    - id: web-server
+      name: '@deepseek-ai/dsh-host-webserver'
+      config:
+        host: !!js "process.env.PAN_HOST === '0.0.0.0' ? '0.0.0.0' : '127.0.0.1'"
+        port: !!js Number(process.env.PAN_PORT ?? 8009)
+
+    - id: dv-ffmpeg
+      name: '@dv/ffmpeg'
+      config:
+        ffmpegPath: !!js process.env.DV_FFMPEG || 'ffmpeg'
+        ffprobePath: !!js process.env.DV_FFPROBE || 'ffprobe'
+
+    # Sole owner of video model configuration (fastpan2 vs pan2, steps, guidance,
+    # geometry, fps, baseSeed, negativePromptPath). FastVideo rejects non-null
+    # `task` for fastpan2/pan2, and deriveModelFacts requires every contiguous
+    # integer second from min to max (8..20).
+    - id: dv-fastvideo-generation
+      name: '@dv/fastvideo-generation-client'
+      config:
+        baseUrl: !!js process.env.PAN_FASTVIDEO_URL || 'http://127.0.0.1:8029'
+        task: null
+        modelFacts:
+          modelId: fastpan2
+          frameSizes:
+            '16:9':
+              704p: [1248, 704]
+          numFramesByDurationSec:
+            8: 193
+            9: 217
+            10: 241
+            11: 265
+            12: 289
+            13: 313
+            14: 337
+            15: 361
+            16: 385
+            17: 409
+            18: 433
+            19: 457
+            20: 481
+          maxReferences: 1
+          referenceMediaTypes:
+            image:
+              maxCount: 1
+        fps: 24
+        baseSeed: 1000
+        numInferenceSteps: 8
+        guidanceScale: 1.0
+        negativePromptPath: null
+
+    - id: pan-world-state
+      name: '@pan/world-state'
+      config:
+        worldsRoot: !!js process.env.PAN_WORLDS_ROOT || '/tmp/pan-worlds'
+
+    # Strictly separates LLM HTTP endpoint transport (`endpoint`) from the
+    # independent multi-image packing knob (`imagePacking`).
+    - id: pan-kimi-transport
+      name: '@pan/kimi-transport'
+      config:
+        endpoint:
+          kind: comet-gateway
+          gatewayFile: !!js process.env.PAN_KIMI_GATEWAY_FILE || '/mnt/weka/shrd/public/teams/comet/prod/gateway.json'
+          apiKeyFile: !!js process.env.PAN_KIMI_API_KEY_FILE || '/tmp/pan-kimi/api_key.txt'
+          model: !!js process.env.PAN_KIMI_MODEL || 'kimi-k3.1-pro'
+          unavailableRetryMs: 180000
+        imagePacking:
+          mode: contact-sheet
+          auditRoot: !!js process.env.PAN_IMAGE_PACKING_AUDIT_ROOT || null
+
+    - id: pan-prompt-writer
+      name: '@pan/prompt-writer'
+      config:
+        promptsDir: !!js process.env.PAN_PROMPTS_DIR || null
+        tokenizerPath: !!js process.env.PAN_TOKENIZER_PATH || null
+
+    # Intentionally carries zero video model config; consumes dvFastvideoGeneration + dvFfmpeg.
+    - id: pan-render
+      name: '@pan/render'
+
+    # Disabled by default in M2; enable via profile patch when Qwen-Image-Edit is deployed.
+    - id: pan-keyframe-repair
+      name: '@pan/keyframe-repair'
+      disabled: true
+      config:
+        endpointFile: !!js process.env.PAN_KEYFRAME_REPAIR_ENDPOINT_FILE || null
+        baseUrl: !!js process.env.PAN_KEYFRAME_REPAIR_URL || null
+
+    # Sole owner of consistency gate mode (`loose` M2 default; override to `strict` in profile patch).
+    - id: pan-consistency-check
+      name: '@pan/consistency-check'
+      config:
+        gateMode: loose
+
+    - id: pan-server
+      name: '@pan/server'
+      config:
+        operatorToken: !!js process.env.DREAMVERSE_OPERATOR_TOKEN || ''
+        endpointFile: !!js process.env.PAN_ENDPOINT_FILE || null

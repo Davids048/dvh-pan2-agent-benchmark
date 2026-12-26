@@ -1,0 +1,23 @@
+{
+  "name": "@pan/keyframe-repair",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Optional Qwen-Image-Edit HTTP client and keyframe repair verification service for the PAN2 world-model harness.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@pan/render": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/schemastery": "workspace:~",
+    "@types/node": "^22.20.0"
+  }
+}

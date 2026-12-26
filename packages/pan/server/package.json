@@ -1,0 +1,29 @@
+{
+  "name": "@pan/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PAN2 world-model harness HTTP server, per-world orchestrator, and Cordis service.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-host-webserver": "workspace:*",
+    "@pan/consistency-check": "workspace:*",
+    "@pan/keyframe-repair": "workspace:*",
+    "@pan/kimi-transport": "workspace:*",
+    "@pan/prompt-writer": "workspace:*",
+    "@pan/render": "workspace:*",
+    "@pan/world-state": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/schemastery": "workspace:~",
+    "@types/node": "^22.20.0"
+  }
+}

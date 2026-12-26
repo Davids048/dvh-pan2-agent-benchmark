@@ -1,0 +1,24 @@
+{
+  "name": "@pan/prompt-writer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PAN2 world-model harness prompt loader, builder/writer/caption callers, structured PAN2 caption normalizer, and pure-TS BPE token budget enforcement.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@pan/kimi-transport": "workspace:*",
+    "@pan/world-state": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/schemastery": "workspace:~",
+    "@types/node": "^22.20.0"
+  }
+}

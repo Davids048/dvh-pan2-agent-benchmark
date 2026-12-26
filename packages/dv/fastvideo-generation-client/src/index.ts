@@ -13,11 +13,13 @@ import { backendErrorText, GenerationSegmentError } from './errors.ts'
 import { outputFacts } from './output-capabilities.ts'
 import { followVideoJob, type NativeRequestInit } from './native-jobs.ts'
 import { deriveModelFacts, modelFactsConfig, type ModelFactsConfig } from './model-facts.ts'
+import { loadNegativeCaption, renderNegativeDuration } from './negative-caption.ts'
 import { REFERENCE_FIELDS, referenceMediaType } from './references.ts'
-import type { ModelFacts, SegmentRequest, SegmentVideo } from './types.ts'
+import type { GenerationDefaults, ModelFacts, SegmentRequest, SegmentVideo } from './types.ts'
 
 export * from './errors.ts'
 export * from './model-facts.ts'
+export * from './negative-caption.ts'
 export * from './references.ts'
 export type * from './types.ts'
 
@@ -46,6 +48,16 @@ export interface Config {
   displayName?: string | null
   /** Interval between native asynchronous job-state reads. */
   pollIntervalMs?: number
+  /** Frames per second for the served model (default 24 when omitted). */
+  fps?: number
+  /** Base generation seed before attempt offsets (default 1000 when omitted). */
+  baseSeed?: number
+  /** Denoising steps (e.g. 8 for fastpan2, 50 for pan2); omitted from wire body when undefined. */
+  numInferenceSteps?: number
+  /** Guidance scale (e.g. 1.0 for fastpan2, 3.0 for pan2); omitted from wire body when undefined. */
+  guidanceScale?: number
+  /** Optional path to a JSON negative caption template (`null` or `'none'` disables negative prompts). */
+  negativePromptPath?: string | null
 }
 
 /**
@@ -68,11 +80,18 @@ export class DvFastvideoGeneration extends Service {
     task: z.union([z.const(null), z.string()]).default(null),
     displayName: z.union([z.const(null), z.string()]).default(null),
     pollIntervalMs: z.natural().min(1).default(1000),
-  })
+    fps: z.number().min(1).default(24),
+    baseSeed: z.natural().default(1000),
+    numInferenceSteps: z.natural().min(1),
+    guidanceScale: z.number().min(0),
+    negativePromptPath: z.union([z.const(null), z.string()]).default(null),
+  }) as z<Config>
 
   private readonly baseUrl: URL
   /** The facts derived from `modelFacts` when the client is built. */
   facts: ModelFacts
+  /** Read-only generation defaults (fps, baseSeed, optional sampling knobs, and loaded negative caption template). */
+  readonly defaults: GenerationDefaults
   /** Whether a `GET /v1/model_info` confirmed the served alias; the served model stays fixed for the backend's lifetime. */
   private checked = false
 
@@ -86,6 +105,17 @@ export class DvFastvideoGeneration extends Service {
     super(ctx, 'dvFastvideoGeneration')
     this.baseUrl = new URL(config.baseUrl)
     this.facts = deriveModelFacts(config.modelFacts)
+    const rawNegPath = config.negativePromptPath?.trim()
+    const negativePromptTemplate = rawNegPath && rawNegPath.toLowerCase() !== 'none'
+      ? loadNegativeCaption(rawNegPath)
+      : null
+    this.defaults = {
+      fps: config.fps ?? 24,
+      baseSeed: config.baseSeed ?? 1000,
+      ...config.numInferenceSteps === undefined ? {} : { numInferenceSteps: config.numInferenceSteps },
+      ...config.guidanceScale === undefined ? {} : { guidanceScale: config.guidanceScale },
+      negativePromptTemplate,
+    }
   }
 
   /**
@@ -142,10 +172,21 @@ export class DvFastvideoGeneration extends Service {
         .map(reference => ({ [urlKey]: `data:${reference.mimeType};base64,${reference.bytes.toString('base64')}` }))
       return urls.length === 0 ? [] : [[field, urls]]
     }))
+    const numInferenceSteps = request.numInferenceSteps ?? this.defaults.numInferenceSteps
+    const guidanceScale = request.guidanceScale ?? this.defaults.guidanceScale
+    const negativePrompt = request.negativePrompt
+      ?? (this.defaults.negativePromptTemplate !== null
+        ? renderNegativeDuration(this.defaults.negativePromptTemplate, request.numFrames, this.defaults.fps)
+        : undefined)
     const body = {
       model: this.facts.modelId, ...this.config.task == null ? {} : { task: this.config.task },
       prompt: request.prompt, width: request.frameWidth, height: request.frameHeight,
-      num_frames: request.numFrames, ...request.seed === undefined ? {} : { seed: request.seed }, ...references,
+      num_frames: request.numFrames,
+      ...request.seed === undefined ? {} : { seed: request.seed },
+      ...numInferenceSteps === undefined ? {} : { num_inference_steps: numInferenceSteps },
+      ...guidanceScale === undefined ? {} : { guidance_scale: guidanceScale },
+      ...negativePrompt === undefined ? {} : { negative_prompt: negativePrompt },
+      ...references,
     }
     try {
       const response = this.config.managed || this.config.asyncJobs
